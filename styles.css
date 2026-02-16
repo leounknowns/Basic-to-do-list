@@ -1,0 +1,196 @@
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- BODY ---------- */
+body {
+  background-color: #121212;
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 30px;
+}
+
+/* ---------- MAIN CARD ---------- */
+#main {
+  background-color: #1e1e1e;
+  width: 90%;
+  max-width: 360px;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(228, 54, 54, 0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- HEADING ---------- */
+#main h1 {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* ---------- CONTROLS ---------- */
+#controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+/* ---------- DROPDOWN ---------- */
+#dropDown {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background-color: #2a2a2a;
+  color: #fff;
+  cursor: pointer;
+}
+
+#dropDown option {
+  background-color: #2a2a2a;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+  padding: 0.5rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.25s;
+}
+
+#newTaskBtn {
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+#newTaskBtn:hover {
+  background-color: #555;
+}
+
+/* ---------- ADD TASK ---------- */
+#addTask {
+  display: none;
+  flex-shrink: 0;
+}
+
+#addTask.show {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+#addTask input {
+  flex: 1;
+  padding: 0.5rem;
+  background-color: #2a2a2a;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 6px;
+}
+
+#addTask input::placeholder {
+  color: #aaa;
+}
+
+#addBtn {
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+#addBtn:hover {
+  background-color: #555;
+}
+
+#addBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#cancelBtn {
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+#cancelBtn:hover {
+  background-color: #555;
+}
+
+/* ---------- TASK LIST ---------- */
+#task {
+  flex: 1;
+  overflow-y: auto;
+  background-color: #181818;
+  border: 1px dashed #333;
+  padding: 0.6rem;
+  border-radius: 6px;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+#task::-webkit-scrollbar {
+  width: 6px;
+}
+
+#task::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 10px;
+}
+
+/* ---------- SINGLE TASK ---------- */
+.task-item {
+  display: grid;
+  grid-template-columns: 20px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #222;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item input[type="checkbox"] {
+  accent-color: #ce1919;
+  cursor: pointer;
+}
+
+.task-text {
+  color: #fff;
+  text-align: left;
+  word-break: break-word;
+}
+
+.task-item .delete {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.task-item .delete:hover {
+  color: #ff4d4d;
+}
+
+/* ---------- COMPLETED TASK ---------- */
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
